@@ -11,11 +11,18 @@ Everything needed to launch the **Life Within You** GoFundMe campaign for **Unit
 | `STRATEGY_BRIEF.md` | Research-backed strategy: goal, titles, story structure, tiers, posting cadence, event-day promotion plan |
 | `GOFUNDME_PAGE_CONTENT.md` | Copy-paste-ready campaign title options, full story text, category, cover-image guidance, launch checklist |
 | `mockup/gofundme-page-mockup.html` | Self-contained visual mockup of the campaign page (open in any browser) |
-| `qr/gofundme-donation-qr.png` | Donation QR (1640×1640, 300 DPI) — ⚠️ currently encodes a **placeholder URL**, see below |
-| `qr/github-repo-qr.png` | QR pointing to this repository (2280×2280, 300 DPI) |
-| `scripts/generate_qr.py` | Regenerates both QR codes — use it to swap in the live campaign URL |
+| `qr/*.png.b64` | Base64 payloads of the two QR PNGs (see "About the QR PNG files" below) |
+| `scripts/generate_qr.py` | Regenerates both QR code PNGs — use it to swap in the live campaign URL |
+| `scripts/materialize-qr-pngs.yml` | Optional GitHub Actions workflow that decodes the `.b64` payloads into PNGs inside the repo |
 
 **Recommended goal: $5,000** · **Recommended title: "Unity in the Community Day"** — rationale in the strategy brief.
+
+### About the QR PNG files
+
+The two print-ready QR PNGs (`gofundme-donation-qr.png`, 1640×1640 · `github-repo-qr.png`, 2280×2280 — both 300 DPI) are stored in this repo as base64 text (`qr/*.png.b64`) because the tooling used to publish this kit could only push text. Two ways to get the real PNGs:
+
+- **Locally (recommended):** clone the repo and run `python scripts/generate_qr.py` — it recreates both PNGs from scratch (they're deterministic), or decode the payloads with `base64 -d qr/gofundme-donation-qr.png.b64 > qr/gofundme-donation-qr.png`.
+- **In the repo:** copy `scripts/materialize-qr-pngs.yml` to `.github/workflows/` (easiest via the GitHub web UI: open the file → Edit → rename the path to `.github/workflows/materialize-qr-pngs.yml` → Commit). The workflow auto-runs, decodes the PNGs, commits them, and removes the `.b64` files.
 
 ## 🚀 Step-by-step: launch the campaign
 

@@ -1,0 +1,51 @@
+# NOTE: this file lives in scripts/ only because the publishing tool could not
+# write to .github/workflows/ (OAuth workflow scope). To activate it, move it to
+# .github/workflows/materialize-qr-pngs.yml (GitHub web UI: Edit -> rename path -> Commit).
+
+name: Materialize QR PNGs
+
+# One-shot bootstrap workflow. The campaign kit was uploaded through the
+# GitHub MCP server, which only handles text content — so the QR PNGs were
+# pushed as base64 text (qr/*.png.b64). This workflow decodes them into real
+# binary PNGs, commits the result, and removes the .b64 payloads.
+# It is safe to re-run manually (workflow_dispatch); it no-ops when there
+# is nothing to decode.
+
+on:
+  push:
+    paths:
+      - 'qr/*.png.b64'
+      - '.github/workflows/materialize-qr-pngs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decode base64 PNG payloads
+        run: |
+          set -e
+          shopt -s nullglob
+          for f in qr/*.png.b64; do
+            out="${f%.b64}"
+            base64 -d "$f" > "$out"
+            echo "decoded $f -> $out"
+          done
+
+      - name: Commit decoded PNGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qr/*.png
+          git rm -q --ignore-unmatch qr/*.png.b64 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Materialize QR PNG files from base64 payloads"
+            git push
+          fi
