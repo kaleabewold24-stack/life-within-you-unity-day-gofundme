@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unity in the Community Day — GoFundMe Page Mockup</title>
+<!--
+  DESIGN MOCKUP — NOT A LIVE CAMPAIGN PAGE.
+  This file shows how the GoFundMe campaign page should look once created.
+  The QR code below currently encodes a PLACEHOLDER URL. Regenerate after launch:
+      python scripts/generate_qr.py "https://www.gofundme.com/f/YOUR-LIVE-SLUG"
+-->
+<style>
+  :root {
+    --brand: #0f766e;          /* deep teal — Life Within You */
+    --brand-dark: #115e59;
+    --accent: #f97316;         /* smash orange — Unity Rage Room */
+    --gfm-green: #02a95c;      /* GoFundMe-style action green */
+    --gfm-green-dark: #00874a;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --paper: #fbfaf8;
+    --card: #ffffff;
+    --line: #e5e1da;
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .mockup-banner {
+    background: #fff7ed;
+    border-bottom: 1px solid #fed7aa;
+    color: #9a3412;
+    text-align: center;
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+  .topbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .topbar .logo { font-weight: 800; font-size: 20px; color: var(--gfm-green); letter-spacing: -0.5px; }
+  .topbar .logo span { color: var(--ink); font-weight: 400; font-size: 12px; margin-left: 8px; }
+  .topbar a.btn-sm {
+    background: var(--gfm-green); color: #fff; text-decoration: none;
+    padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: linear-gradient(135deg, #134e4a 0%, #0f766e 45%, #f97316 130%);
+    color: #fff;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(15, 118, 110, .25);
+  }
+  .hero-inner { padding: 56px 40px; position: relative; z-index: 2; }
+  .hero .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 5px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; letter-spacing: .4px;
+    margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.15; letter-spacing: -1px; margin-bottom: 10px; }
+  .hero p.sub { font-size: clamp(15px, 2.5vw, 18px); opacity: .92; max-width: 560px; }
+  .hero .event-meta {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; font-size: 14px;
+  }
+  .hero .chip {
+    background: rgba(0,0,0,.25); border-radius: 10px; padding: 8px 14px;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .hero .smash {
+    position: absolute; right: -30px; bottom: -40px; font-size: 200px;
+    opacity: .12; transform: rotate(-12deg); z-index: 1; user-select: none;
+  }
+  .collab-strip {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    margin: 18px 0 0; padding: 14px 18px; font-weight: 600; font-size: 15px;
+  }
+  .collab-strip .x { color: var(--accent); font-weight: 800; }
+  .collab-strip .org { color: var(--brand); }
+  .collab-strip .venue { color: var(--accent); }
+
+  .layout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; margin-top: 28px; }
+  @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px;
+  }
+
+  /* ---------- DONATE SIDEBAR ---------- */
+  .donate-card { position: sticky; top: 76px; }
+  .raised { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
+  .raised small { font-size: 15px; color: var(--muted); font-weight: 500; }
+  .progress {
+    height: 10px; background: #efece6; border-radius: 999px; overflow: hidden; margin: 14px 0 8px;
+  }
+  .progress .fill {
+    height: 100%; width: 34%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--gfm-green), #34d399);
+  }
+  .progress-note { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .btn-donate {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--gfm-green); color: #fff; font-weight: 700; font-size: 17px;
+    padding: 15px; border-radius: 12px; margin-bottom: 10px;
+    box-shadow: 0 4px 14px rgba(2,169,92,.3);
+  }
+  .btn-share {
+    display: block; text-align: center; text-decoration: none;
+    background: #fff; color: var(--ink); font-weight: 600; font-size: 15px;
+    padding: 13px; border-radius: 12px; border: 1.5px solid var(--line);
+  }
+  .tier-list { margin-top: 22px; }
+  .tier-list h3 { font-size: 15px; margin-bottom: 12px; }
+  .tier {
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 15px;
+    margin-bottom: 10px; cursor: pointer; transition: border-color .15s, box-shadow .15s;
+  }
+  .tier:hover, .tier.active { border-color: var(--gfm-green); box-shadow: 0 2px 10px rgba(2,169,92,.12); }
+  .tier .amt { font-weight: 800; font-size: 16px; }
+  .tier .name { font-weight: 600; font-size: 13.5px; color: var(--brand); }
+  .tier .desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- STORY ---------- */
+  .story h2 { font-size: 22px; margin-bottom: 14px; letter-spacing: -0.3px; }
+  .story p { margin-bottom: 14px; font-size: 15.5px; color: #374151; }
+  .story p.lede { font-size: 18px; color: var(--ink); font-weight: 500; }
+  .story ul { margin: 0 0 14px 20px; color: #374151; font-size: 15px; }
+  .story li { margin-bottom: 6px; }
+  .pull-quote {
+    border-left: 4px solid var(--accent);
+    background: #fff7ed;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 17px; font-weight: 600; color: #7c2d12;
+    margin: 20px 0;
+  }
+  .sig { color: var(--muted); font-style: italic; }
+
+  /* ---------- ORGANIZER ---------- */
+  .organizer { margin-top: 28px; }
+  .organizer h2 { font-size: 20px; margin-bottom: 16px; }
+  .org-row { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--line); }
+  .org-row:first-of-type { border-top: none; }
+  .avatar {
+    width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: #fff; font-size: 18px;
+  }
+  .avatar.lwy { background: var(--brand); }
+  .avatar.urr { background: var(--accent); }
+  .org-row .role { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .org-row .nm { font-weight: 700; font-size: 15.5px; }
+  .org-row .blurb { font-size: 14px; color: #4b5563; }
+
+  /* ---------- QR SECTION ---------- */
+  .qr-section { margin-top: 28px; text-align: center; }
+  .qr-section h2 { font-size: 20px; margin-bottom: 6px; }
+  .qr-section .hint { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .qr-box {
+    display: inline-block; background: #fff; border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px 30px;
+  }
+  .qr-box img { width: 220px; height: 220px; display: block; }
+  .qr-box .cta { font-weight: 800; font-size: 16px; margin-top: 12px; color: var(--brand-dark); }
+  .qr-box .placeholder-note {
+    margin-top: 10px; font-size: 12px; color: #b45309; background: #fffbeb;
+    border: 1px dashed #f59e0b; border-radius: 8px; padding: 8px 10px; max-width: 260px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  🎨 <strong>Design mockup</strong> — this previews the planned GoFundMe page. The live campaign does not exist yet; QR encodes a placeholder URL until launch.
+</div>
+
+<div class="topbar">
+  <div class="logo">gofundme<span>page mockup</span></div>
+  <a class="btn-sm" href="#donate">Donate</a>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="kicker">💥 ONE DAY ONLY · SUNDAY, NOV 30, 2026</span>
+      <h1>Unity in the Community Day</h1>
+      <p class="sub">Smash stress. Fund hope. Every paid rage-room session on Nov 30 sends proceeds straight to Life Within You's community wellness programs.</p>
+      <div class="event-meta">
+        <span class="chip">📍 Unity Rage Room</span>
+        <span class="chip">🗓️ Sunday, November 30, 2026</span>
+        <span class="chip">🤝 Proceeds benefit Life Within You</span>
+      </div>
+    </div>
+    <div class="smash">💥</div>
+  </header>
+
+  <div class="collab-strip">
+    <span class="org">🌱 Life Within You</span>
+    <span class="x">✕</span>
+    <span class="venue">🔨 Unity Rage Room</span>
+  </div>
+
+  <div class="layout">
+
+    <!-- STORY COLUMN -->
+    <main>
+      <section class="card story">
+        <h2>The story</h2>
+        <p class="lede">What if one day could smash stress away — and build up a whole community at the same time?</p>
+        <p>On <strong>Sunday, November 30, 2026</strong>, that's exactly what's happening. Life Within You is teaming up with <strong>Unity Rage Room</strong> for <strong>Unity in the Community Day</strong> — a one-day celebration of wellness, release, and neighbors showing up for each other.</p>
+        <p><strong>Who we are.</strong> Life Within You is a nonprofit dedicated to helping people in our community heal, grow, and thrive — through wellness programming, peer support, and outreach that meets people where they are.</p>
+        <p><strong>What's happening.</strong> For one day only, Unity Rage Room is opening its smash rooms for the cause. Book a session, grab a bat, and let it out — because <strong>proceeds from every paid smash session on November 30 go directly to Life Within You</strong>.</p>
+        <div class="pull-quote">"Come smash something. Leave lighter. Do some good."</div>
+        <p><strong>Where your donation goes</strong> — every dollar fuels Life Within You's community programming:</p>
+        <ul>
+          <li>💙 <strong>$2,000</strong> — wellness &amp; peer-support programming through the winter</li>
+          <li>💙 <strong>$1,500</strong> — event costs so the day stays free and open to all</li>
+          <li>💙 <strong>$1,000</strong> — outreach to neighbors who need us most</li>
+          <li>💙 <strong>$500</strong> — supplies for future community events</li>
+        </ul>
+        <p><strong>Can't make it?</strong> A gift of any size goes straight to work in this community — and sharing this page is a gift too.</p>
+        <p><strong>One day. One community. One chance to turn smashed plates into something unbreakable.</strong></p>
+        <p class="sig">— The Life Within You team, with our friends at Unity Rage Room</p>
+      </section>
+
+      <!-- ORGANIZER / PARTNER -->
+      <section class="card organizer">
+        <h2>Organizer &amp; partner</h2>
+        <div class="org-row">
+          <div class="avatar lwy">LW</div>
+          <div>
+            <div class="role">Organizer · Nonprofit</div>
+            <div class="nm">Life Within You</div>
+            <div class="blurb">Community wellness nonprofit — healing, growth, and peer support programs for our neighbors.</div>
+          </div>
+        </div>
+        <div class="org-row">
+          <div class="avatar urr">UR</div>
+          <div>
+            <div class="role">Event partner · Venue</div>
+            <div class="nm">Unity Rage Room</div>
+            <div class="blurb">Hosting Unity in the Community Day — paid smash sessions on Nov 30 with proceeds benefiting Life Within You.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QR SECTION -->
+      <section class="card qr-section">
+        <h2>On-site giving</h2>
+        <p class="hint">Printed at the door, at the smash-room exit, and on every table.</p>
+        <div class="qr-box">
+          <img src="data:image/png;base64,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" alt="QR code — scan to donate">
+          <div class="cta">📲 Scan to Donate</div>
+          <div class="placeholder-note">⚠️ Placeholder QR — regenerate with the live campaign URL before printing. See README.md.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- DONATE SIDEBAR -->
+    <aside id="donate">
+      <div class="card donate-card">
+        <div class="raised">$1,700 <small>raised of $5,000 goal</small></div>
+        <div class="progress"><div class="fill"></div></div>
+        <div class="progress-note">34% funded · 52 donations · ends tonight</div>
+        <a class="btn-donate" href="#" onclick="return false">Donate now</a>
+        <a class="btn-share" href="#" onclick="return false">Share</a>
+
+        <div class="tier-list">
+          <h3>Choose your impact</h3>
+          <div class="tier"><div class="amt">$10</div><div class="name">Community Builder</div><div class="desc">Refreshments &amp; supplies for one event guest</div></div>
+          <div class="tier active"><div class="amt">$25</div><div class="name">Stress Reliever</div><div class="desc">Sponsors a smash session for a neighbor</div></div>
+          <div class="tier"><div class="amt">$50</div><div class="name">Unity Maker</div><div class="desc">Safety gear &amp; materials for a full time slot</div></div>
+          <div class="tier"><div class="amt">$100</div><div class="name">Hope Champion</div><div class="desc">One week of community wellness programming</div></div>
+          <div class="tier"><div class="amt">$250</div><div class="name">Founding Partner</div><div class="desc">Powers an activity station + signage thanks</div></div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer>Life Within You × Unity Rage Room · Unity in the Community Day · November 30, 2026<br>Mockup for campaign planning — amounts shown are illustrative placeholders.</footer>
+</div>
+
+<script>
+  // Simple tier selection highlight for the mockup
+  document.querySelectorAll('.tier').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tier').forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
